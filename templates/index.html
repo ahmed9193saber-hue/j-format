@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J-Format | Pro JSON Tool</title>
+    <meta name="description" content="J-Format: Professional JSON Formatter and Validator.">
+    <meta name="keywords" content="JSON Formatter, JSON Validator, Minify JSON, J-Format">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-[#0f172a] text-slate-200 min-h-screen font-sans">
+
+    <div class="container mx-auto px-4 py-12 max-w-6xl">
+        <header class="text-center mb-12">
+            <h1 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400 mb-4">
+                J-Format
+            </h1>
+            <p class="text-slate-400 text-lg">The ultimate developer tool to format, validate, and minify JSON code.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <div class="space-y-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm font-medium text-slate-400 uppercase tracking-widest">Input Raw JSON</span>
+                    <button onclick="clearInput()" class="text-xs text-red-400 hover:text-red-300 transition">Clear</button>
+                </div>
+                <textarea id="jsonInput" 
+                    class="w-full h-[500px] p-4 bg-[#1e293b] border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none font-mono text-sm resize-none shadow-2xl"
+                    placeholder='Paste your messy JSON here...'></textarea>
+                
+                <div class="flex gap-4">
+                    <button onclick="sendToBackend('format')" 
+                        class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg shadow-lg shadow-blue-900/20 transition-all active:scale-95">
+                        Beautify ✨
+                    </button>
+                    <button onclick="sendToBackend('minify')" 
+                        class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-lg transition-all active:scale-95">
+                        Minify ⚡
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm font-medium text-slate-400 uppercase tracking-widest">Formatted Result</span>
+                    <button onclick="copyResult()" 
+                        class="text-xs bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full hover:bg-emerald-600/30 transition">
+                        Copy to Clipboard
+                    </button>
+                </div>
+                <div id="jsonOutputContainer" class="relative group">
+                    <pre id="jsonOutput" 
+                        class="w-full h-[500px] p-4 bg-[#020617] border border-slate-800 rounded-xl overflow-auto font-mono text-sm text-emerald-400 shadow-inner custom-scrollbar"></pre>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorAlert" class="hidden mt-8 p-4 bg-red-900/30 border border-red-500/50 text-red-400 rounded-lg text-center animate-pulse">
+            </div>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
